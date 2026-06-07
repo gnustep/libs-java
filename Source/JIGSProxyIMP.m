@@ -27,6 +27,8 @@
 #include "JIGSException.h"
 #include "JIGSMapper.h"
 #include <pthread.h>
+#include <ctype.h>
+#include <alloca.h>
 #include "JIGSSelectorMapping.h"
 
 // From JIGSProxySetup.m
@@ -863,4 +865,3 @@ id _JIGS_id_IMP_JavaMethod (id rcv, SEL sel, ...)
 #undef RUN_JAVA_METHOD
 #undef CHECK_JAVA_EXCEPTION
 #undef CHECK_JAVA_EXCEPTION_NO_POP
-

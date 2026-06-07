@@ -28,6 +28,7 @@
 #include "NSJavaVirtualMachine.h"
 #include <objc/Object.h>
 #include <pthread.h>
+#include <stdlib.h>
 
 /***
  *** Table mapping real objc objects to their java proxies 

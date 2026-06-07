@@ -24,6 +24,8 @@
 #include "WCHeaderParser.h"
 #include "WCLibrary.h"
 
+#include <stdlib.h>
+
 static NSCharacterSet *whiteSpace = nil;
 static NSCharacterSet *openBracket = nil;
 static NSCharacterSet *closeBracket = nil;
@@ -1185,7 +1187,6 @@ if ([scanner isAtEnd]) break;
   return [enumerations objectForKey: enumeration];
 }
 @end
-
 
 
 

@@ -30,6 +30,7 @@
 #include "NSJavaVirtualMachine.h"
 #include "java.lang.Object.h"
 #include <string.h>
+#include <stdlib.h>
 #include "JIGSSelectorMapping.h"
 #include <pthread.h>
 #include <Foundation/NSDebug.h>
@@ -856,6 +857,5 @@ BOOL _JIGS_register_java_class_simple
   [pool release];
   return YES;
 }
-
 
 

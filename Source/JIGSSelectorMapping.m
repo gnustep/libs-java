@@ -27,6 +27,7 @@
 #include "JIGSMapper.h"
 #include "GSJNI.h"
 #include <string.h>
+#include <stdlib.h>
 #include <pthread.h>
 
 /* Selector Mapping Table.  
@@ -910,4 +911,3 @@ jobject JIGSNSSelectorFromSEL (JNIEnv *env, SEL selector)
   // return NULL upon exception thrown			      
   return output;
 }
-

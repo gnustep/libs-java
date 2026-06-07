@@ -23,6 +23,8 @@
 
 #include "GSJNIString.h"
 
+#include <stdlib.h>
+
 static Class stringClass = Nil;
 
 // Return NULL upon exception raised.
@@ -123,4 +125,3 @@ jstring GSJNI_JStringFromNSString (JNIEnv *env, NSString *string)
 
   return javaString;
 }
-
