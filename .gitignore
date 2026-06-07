@@ -2,3 +2,6 @@ snapshots
 releases
 jigs.spec
 jigs-debug.spec
+*.class
+obj
+*.app

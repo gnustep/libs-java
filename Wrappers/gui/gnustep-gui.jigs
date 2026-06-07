@@ -2,6 +2,19 @@
   "prerequisite libraries" = ("gnustep-base");
   "types" = {
     NSTimeInterval = double;
+    NSCompositingOperation = int;
+    NSAutoresizingMaskOptions = int;
+    NSControlSize = int;
+    NSEventModifierFlags = int;
+    NSLayoutAttribute = int;
+    NSLayoutFormatOptions = int;
+    NSLayoutPriority = float;
+    NSLayoutRelation = int;
+    NSModalResponse = int;
+    NSUserInterfaceLayoutOrientation = int;
+    NSVisualEffectState = int;
+    NSWindowOrderingMode = int;
+    NSWindowStyleMask = int;
    };
   enumerations = (
     NSBackingStoreType,
@@ -15,6 +28,19 @@
     NSSelectionDirection,
     NSTextAlignment,
     NSTitlePosition);
+  protocols = (
+                {
+                  "java name" = "gnu.gnustep.gui.NSValidatedUserInterfaceItem";
+                  "instance methods" = ("action", "tag");
+                },
+
+                {
+                  "java name" = "gnu.gnustep.gui.NSUserInterfaceValidations";
+                  "instance methods" = ("validateUserInterfaceItem:");
+                  "method declarations" = (
+                    "- (BOOL) validateUserInterfaceItem: (id)anItem");
+                }
+              );
   "classes" = (
                 {
                   "java name" = "gnu.gnustep.gui.NSActionCell";
@@ -32,6 +58,7 @@
 
                 {
                   "java name" = "gnu.gnustep.gui.NSApplication";
+                  "java interfaces" = ("NSUserInterfaceValidations");
 
 		  /* "beginModalSessionForWindow:" has the problem 
 		     that NSModalSession is not supported by the wrapper. 
@@ -92,6 +119,7 @@
 		    "orderFrontColorPanel:", 
 		    "runPageLayout:",
 		    "sendAction:to:from:", 
+		    "validateUserInterfaceItem:",
 		    "tryToPerform:with:",
 		    "targetForAction:",
 		    "context",
@@ -100,6 +128,9 @@
 		    "delegate");
 
                   "initializers" = ("init");
+
+		  "method declarations" = (
+		    "- (BOOL) validateUserInterfaceItem: (id)anItem");
 
 		  "hardcoded constants" = (
 		  "int RunStoppedResponse = 0",
@@ -525,9 +556,10 @@
                 {
 
                   "java name" = "gnu.gnustep.gui.NSMenuItem";
+                  "java interfaces" = ("NSValidatedUserInterfaceItem");
 
-             	  // TODO
 		  "initializers" = ("init");
+		  "instance methods" = ("action", "tag");
 		},
 
                 {
@@ -996,5 +1028,3 @@
 
 		);
 }		    
-
-

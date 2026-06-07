@@ -1,9 +1,10 @@
 This wrapping is very experimental.
-JIGS is still missing support for: 
 
- (*) protocols;
+WrapCreator can expose Objective-C protocols as Java interfaces and can
+mark generated Java classes as implementing those interfaces.  This is
+compile-time protocol surface only; Objective-C delegate callbacks into
+Java still depend on the proxy/subclassing machinery.
 
-All methods requiring these features can't be wrapped yet so are
-commented out.  The resulting wrapping library works but is not very
-useful yet because many key methods are missing.
-
+Methods requiring unsupported signatures are still commented out.  The
+resulting wrapping library works but is not very useful yet because many
+key methods are missing.

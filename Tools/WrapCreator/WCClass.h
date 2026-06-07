@@ -42,6 +42,7 @@
   NSMutableDictionary *instanceMethodDeclarations;
   NSArray *hardcodedConstants;
   NSArray *enumerations;
+  NSArray *javaInterfaces;
   NSString *fileWithPreambleJavaCode;
   NSString *fileWithIncludedJavaCode;
   NSString *fileWithIncludedObjcCode;
@@ -69,8 +70,9 @@
 
 - (void) outputWrappers;
 
+- (void) outputJavaInterfaceWrapper;
+
 @end
 
 #endif
-
 

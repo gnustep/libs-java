@@ -388,6 +388,20 @@ static NSString *convertToJNI (NSString *string)
     }
 }  
 
+- (NSString *) outputJavaInterfaceDeclaration
+{
+  NSMutableString *output;
+
+  output = [NSMutableString stringWithString: @"  public "];
+  [output appendString: [returnType javaType]];
+  [output appendString: @" "];
+  [output appendString: [self outputJavaMethodName]];
+  [output appendString: [self outputJavaArguments]];
+  [output appendString: @";\n"];
+
+  return output;
+}
+
 - (NSString *) outputJavaArguments
 {
   NSMutableString *output;

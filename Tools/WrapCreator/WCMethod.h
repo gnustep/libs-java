@@ -55,6 +55,8 @@
 
 - (NSString *) outputJavaWrapper;
 
+- (NSString *) outputJavaInterfaceDeclaration;
+
 - (NSString *) outputObjcWrapper;
 
 - (NSString *) outputJniMethodName;

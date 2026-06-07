@@ -35,6 +35,7 @@ static WCHeaderParser *headerParser;
 static BOOL verboseOutput;
 static BOOL outputJavadoc;
 static NSMutableArray *classList;
+static NSMutableArray *protocolList;
 
 @implementation WCLibrary
 + (NSString *)libraryName
@@ -76,6 +77,7 @@ static NSMutableArray *classList;
 {
   int i, count;
   NSArray *classes;
+  NSArray *protocols;
   NSAutoreleasePool *pool;
   NSDictionary *customTypes;
   NSEnumerator *enumerator;
@@ -195,6 +197,22 @@ static NSMutableArray *classList;
 	}
       [classList addObject: class];
     }
+
+  protocolList = RETAIN ([NSMutableArray new]);
+  protocols = [wrappingPreferences objectForKey: @"protocols"];
+  count = [protocols count];
+  for (i = 0; i < count; i++)
+    {
+      WCClass *protocol;
+
+      classInfo = [protocols objectAtIndex: i];
+      protocol = [WCClass newWithDictionary: classInfo];
+      if (verboseOutput == YES)
+	{
+	  printf ("Loading protocol %s\n", [[protocol objcName] cString]);
+	}
+      [protocolList addObject: protocol];
+    }
   [pool release];
 }
 
@@ -208,6 +226,7 @@ static NSMutableArray *classList;
   NSMutableString *selectorMapping;
   NSMutableString *javaFiles;
   NSMutableString *objcFiles;
+  WCClass *protocol;
 
   javaFiles = [NSMutableString stringWithString: @"# Automatically generated "
 			       @"by JIGS Wrap Creator - do not edit !\n\n"];
@@ -285,6 +304,22 @@ static NSMutableArray *classList;
   [objcFiles appendFormat: @"\\\n  %@-init.m", libraryName];
 
   [objcFiles appendString: @"\n\n# END OF FILE\n"];
+
+  count = [protocolList count];
+  for (i = 0; i < count; i++)
+    {
+      pool = [NSAutoreleasePool new];
+      protocol = [protocolList objectAtIndex: i];
+      if (verboseOutput == YES)
+	{
+	  printf ("Wrapping protocol %s\n", [[protocol objcName] cString]);
+	}
+      [protocol outputJavaInterfaceWrapper];
+      path = [[protocol javaName] stringByReplacingString: @"." withString: @"/"];
+      [javaFiles appendFormat: @" \\\n  %@.java", path];
+      [pool release];
+    }
+
   [javaFiles appendString: @"\n\n# END OF FILE\n"];
 
   /* Write Java/GNUmakefile.files, Objc/GNUmakefile.files */
@@ -470,4 +505,3 @@ static NSMutableArray *classList;
   return nil;
 }
 @end
-
